@@ -261,7 +261,7 @@ The deployed application allows users to access the interface through a web brow
 
 The Gemini API key is configured through the deployment platform's secrets settings rather than being stored in the public repository.
 
-**Live Application:** [](https://edugen-ai-project.streamlit.app)
+Live Application: [EduGen Web App](https://edugen-ai-project.streamlit.app)
 
 ## 15. Limitations
 
