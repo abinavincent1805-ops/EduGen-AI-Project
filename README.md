@@ -74,32 +74,43 @@ Uses the Gemini API to review the generated lesson and assessment based on compl
 
 EduGen follows a sequential multi-agent architecture in which specialized agents perform different tasks and share information through LangGraph state management.
 
-### Architecture Workflow
+### 7.1 Architecture Workflow
+
+The following diagram illustrates the complete workflow of the EduGen system.
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[User Input]
+    A[Start] --> B[User Input]
     B --> C[Curriculum Planning Agent]
     C --> D[Content Creation Agent]
     D --> E[Content Validation Tool]
     E --> F[Assessment Agent]
     F --> G[Review Agent]
     G --> H[Display Results in Streamlit]
-    H --> I([End])
+    H --> I[End]
 ```
 
-### Workflow Description
+### 7.2 Workflow Description
 
-1. The user enters the subject, topic, student level, and lesson duration.
-2. The Curriculum Planning Agent prepares learning objectives and lesson structure.
-3. The Content Creation Agent generates educational learning material using Gemini.
-4. The Content Validation Tool checks the generated content.
-5. The Assessment Agent generates multiple-choice questions and explanations.
-6. The Review Agent evaluates the generated educational material.
-7. The final results are displayed through the Streamlit interface.
+1. **User Input:** The user enters the subject, topic, student level, and lesson duration through the Streamlit interface.
 
-LangGraph manages the workflow sequence and shared state between the agents. Execution information is maintained through agent logs.
+2. **Curriculum Planning Agent:** Prepares learning objectives and a structured lesson plan with time allocation.
 
+3. **Content Creation Agent:** Generates detailed educational learning material using the Google Gemini API.
+
+4. **Content Validation Tool:** Checks the generated content for required structural elements before further processing.
+
+5. **Assessment Agent:** Generates multiple-choice questions, options, correct answers, and explanations.
+
+6. **Review Agent:** Evaluates the generated educational material based on completeness, accuracy, clarity, and educational value.
+
+7. **Final Output:** The generated curriculum, learning content, assessment, and review results are displayed through the Streamlit interface.
+
+### 7.3 Workflow Orchestration
+
+LangGraph manages the workflow sequence and shared state between the specialized agents. The system maintains relevant information such as user inputs, generated content, validation results, assessment outputs, review results, and agent execution logs.
+
+This architecture allows the different components to work together in an organized workflow for automated educational content development.
 ## 8. Main Features
 
 - Automated curriculum planning.
